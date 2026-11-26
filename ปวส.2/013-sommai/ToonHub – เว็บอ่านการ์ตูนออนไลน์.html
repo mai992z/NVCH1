@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ToonHub – เว็บอ่านการ์ตูนออนไลน์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--surface:#f4f5f7;--text:#1a1c20;--muted:#6b7280;--line:#e5e7eb;--accent:#00b86b;--accent-t:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121316;--surface:#1c1e23;--text:#f1f2f4;--muted:#9aa0aa;--line:#2b2e35}}
+:root[data-theme="dark"]{--bg:#121316;--surface:#1c1e23;--text:#f1f2f4;--muted:#9aa0aa;--line:#2b2e35}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 16px}
+.logo{font-weight:800;font-size:22px;color:var(--accent);letter-spacing:-.5px}
+nav{display:flex;gap:16px;flex:1;font-weight:600;font-size:15px;overflow-x:auto}
+nav a{color:var(--muted);padding:4px 0;white-space:nowrap;border-bottom:2px solid transparent}
+nav a.on{color:var(--text);border-color:var(--accent)}
+#search{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:20px;padding:6px 14px;width:150px;font:inherit;font-size:14px}
+main{max-width:1000px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.tab{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 16px;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:8px}
+.sort button{background:none;border:0;color:var(--muted);padding:2px 8px}
+.sort button.on{color:var(--text);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}
+.cover{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.card .tag{font-size:12px;color:var(--accent);margin-top:8px;font-weight:600}
+.card h3{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.card .by{font-size:12px;color:var(--muted)}
+.new{position:absolute;top:6px;left:6px;background:#ff4757;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px}
+.hero{display:flex;gap:20px;flex-wrap:wrap;padding:20px;border-radius:14px;color:#fff;margin-bottom:16px}
+.hero .cover{width:180px;flex:none;background:rgba(255,255,255,.18)}
+.hero h1{margin:0 0 6px;font-size:26px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-t);border:0;border-radius:24px;padding:8px 20px;font-weight:700;margin:8px 8px 0 0}
+.btn.ghost{background:rgba(255,255,255,.2);color:#fff}
+.ep{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.ep .th{width:64px;height:64px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}
+.ep .t{flex:1;font-weight:600}.ep small{color:var(--muted);display:block;font-weight:400}
+.ep.read{opacity:.55}
+.rbar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9;display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:760px;margin:auto}
+.rbar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbar button,.pager button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px}
+.strip{max-width:720px;margin:auto;background:#000}
+.panel{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:30px;font-size:20px;border-bottom:2px solid #000}
+.panel .big{font-size:80px}
+.panel img{width:100%;display:block}
+.pager{display:flex;justify-content:space-between;gap:10px;max-width:720px;margin:20px auto;padding:0 16px}
+.pager button:disabled{opacity:.4}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 16px}
+@media(max-width:560px){.bar{gap:10px}#search{width:90px}.hero .cover{width:110px;font-size:40px}.hero h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">ToonHub</a>
+<nav><a href="#home" id="n-home">ออริจินัล</a><a href="#genres" id="n-genres">หมวดหมู่</a><a href="#ranking" id="n-ranking">อันดับ</a><a href="#library" id="n-library">คลังของฉัน</a></nav>
+<input id="search" type="search" placeholder="ค้นหา">
+</div></header>
+<main id="app"></main>
+<footer>ToonHub – เว็บตัวอย่างอ่านการ์ตูนออนไลน์ · เนื้อหาทั้งหมดเป็นข้อมูลสาธิต</footer>
+
+<script>
+/* ===== ข้อมูล (แก้ไข/เพิ่มได้ที่นี่) =====
+   ใส่รูปจริงในตอนได้ที่ pages: ["https://.../1.jpg", ...] */
+const DAYS=[["mon","จันทร์"],["tue","อังคาร"],["wed","พุธ"],["thu","พฤหัสบดี"],["fri","ศุกร์"],["sat","เสาร์"],["sun","อาทิตย์"],["end","จบแล้ว"]];
+const S=[
+["ดาบเงาแห่งจันทรา","แฟนตาซี","wed","🗡️","#5b3df5,#b14cf0",482000,"สตูดิโอมูนไลท์",1],
+["คาเฟ่ปริศนาหลังฝน","โรแมนซ์","wed","☕","#ff7a8a,#ffb36b",231000,"นิลวรรณ",0],
+["ฮันเตอร์เลเวล 0","แอกชัน","wed","⚔️","#0f9b8e,#2dd4bf",655000,"เคน & ทีม",0],
+["หมอผีประจำหอพัก","ระทึกขวัญ","mon","👻","#2b2d42,#6c5b7b",98000,"ไข่ดาว",0],
+["เจ้าหญิงขายขนม","โรแมนซ์แฟนตาซี","mon","🍰","#f78fb3,#f8c291",310000,"ปลายฟ้า",1],
+["แมวสามสีนักสืบ","อบอุ่นหัวใจ","tue","🐱","#f6b93b,#fa983a",127000,"มะลิ",0],
+["ราชันย์ฟาร์มต่างโลก","แฟนตาซี","tue","🌾","#38ada9,#78e08f",402000,"ลุงทอม",0],
+["ห้องเรียนมหาลัยลับ","ดราม่า","thu","🎓","#4a69bd,#6a89cc",76000,"พิมพ์ใจ",0],
+["เด็กส่งของข้ามมิติ","แอกชัน","thu","📦","#e55039,#f8a5a0",189000,"ซันนี่",1],
+["รักนี้ที่ปลายรุ้ง","LGBTQ+","fri","🌈","#a55eea,#4b7bec",64000,"ฟ้าใส",0],
+["เชฟหนุ่มแห่งกาแล็กซี","แฟนตาซี","sat","🍜","#1e3799,#60a3bc",540000,"ครัวดาว",0],
+["ชมรมดนตรีหลังเลิกเรียน","ดราม่า","sun","🎸","#e58e26,#f6e58d",93000,"ต้นกล้า",0],
+["เมืองใต้ทะเลสาบ","ระทึกขวัญ","end","🌊","#0a3d62,#3c6382",211000,"อาทิตย์อัสดง",0],
+["ครอบครัวปีศาจน้อย","อบอุ่นหัวใจ","end","😈","#8e44ad,#e84393",158000,"จันทร์เจ้า",0]
+].map((a,i)=>({id:i+1,title:a[0],genre:a[1],day:a[2],emoji:a[3],grad:a[4],likes:a[5],author:a[6],isNew:!!a[7],
+ eps:a[2]=="end"?20:8+(i*3%9)}));
+const LINES=["วันนี้ก็เหมือนทุกวัน... จนกระทั่งเสียงนั้นดังขึ้น","“เธอรู้ใช่ไหมว่านี่คือสิ่งที่ฉันรอมาตลอด”","ลมเปลี่ยนทิศ และทุกอย่างก็เริ่มต้นใหม่","“ถ้าไม่ไปตอนนี้ เราจะไม่มีโอกาสอีกแล้ว!”","ความลับที่ซ่อนไว้ ถูกเปิดเผยภายใต้แสงจันทร์","“ไม่เป็นไร ฉันจะอยู่ตรงนี้เอง”","...แล้วเรื่องราวก็พลิกกลับในพริบตา","โปรดติดตามตอนต่อไป ✨"];
+
+/* ===== สถานะ (localStorage แบบปลอดภัย) ===== */
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let sort="pop",day=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()],q="";
+const $=s=>document.querySelector(s),app=$("#app");
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?n.toLocaleString("en-US"):n;
+const cov=(s,sz)=>`<div class="cover" style="background:linear-gradient(135deg,${s.grad})">${s.emoji}${s.isNew?'<span class="new">ใหม่</span>':''}</div>`;
+const card=s=>`<a class="card" href="#series-${s.id}">${cov(s)}<div class="tag">${s.genre}</div><h3>${s.title}</h3><div class="by">${s.author} · ♥ ${fmt(s.likes)}</div></a>`;
+const sorted=l=>[...l].sort((a,b)=>sort=="new"?b.id-a.id:b.likes-a.likes);
+const match=l=>q?l.filter(s=>(s.title+s.genre+s.author).includes(q)):l;
+function nav(id){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.id=="n-"+id))}
+
+function home(){nav("home");
+ const l=sorted(match(S.filter(s=>q||s.day==day)));
+ app.innerHTML=`<div class="tabs">${DAYS.map(d=>`<button class="tab ${d[0]==day?'on':''}" data-d="${d[0]}">${d[1]}</button>`).join("")}</div>
+ <div class="meta"><span>${l.length} เรื่อง</span><span class="sort"><button data-s="pop" class="${sort=='pop'?'on':''}">ตามความนิยม</button><button data-s="new" class="${sort=='new'?'on':''}">ตามวันที่</button></span></div>
+ ${l.length?`<div class="grid">${l.map(card).join("")}</div>`:'<div class="empty">ไม่พบการ์ตูน</div>'}`;
+ app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{day=b.dataset.d;q="";$("#search").value="";home()});
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sort=b.dataset.s;home()});}
+
+function genres(){nav("genres");
+ const gs=[...new Set(S.map(s=>s.genre))];
+ app.innerHTML=gs.map(g=>`<h2>${g}</h2><div class="grid">${S.filter(s=>s.genre==g).map(card).join("")}</div>`).join("");}
+
+function ranking(){nav("ranking");
+ app.innerHTML=`<h2>อันดับยอดนิยม</h2>`+[...S].sort((a,b)=>b.likes-a.likes).map((s,i)=>`<a class="ep" href="#series-${s.id}"><b style="font-size:24px;width:32px">${i+1}</b><div class="th" style="background:linear-gradient(135deg,${s.grad})">${s.emoji}</div><div class="t">${s.title}<small>${s.genre} · ${s.author}</small></div><span>♥ ${fmt(s.likes)}</span></a>`).join("");}
+
+function library(){nav("library");
+ const fav=st.get("fav",[]),hist=st.get("hist",{});
+ const f=S.filter(s=>fav.includes(s.id)),h=S.filter(s=>hist[s.id]);
+ app.innerHTML=`<h2>การ์ตูนที่ติดตาม</h2>${f.length?`<div class="grid">${f.map(card).join("")}</div>`:'<div class="empty">ยังไม่ได้ติดตามเรื่องใด</div>'}
+ <h2>อ่านล่าสุด</h2>${h.length?`<div class="grid">${h.map(card).join("")}</div>`:'<div class="empty">ยังไม่มีประวัติการอ่าน</div>'}`;}
+
+function series(id){nav("");const s=S.find(x=>x.id==id);if(!s)return home();
+ const fav=st.get("fav",[]),read=st.get("read",{})[id]||[],on=fav.includes(id);
+ const eps=Array.from({length:s.eps},(_,i)=>i+1);
+ app.innerHTML=`<div class="hero" style="background:linear-gradient(135deg,${s.grad})">${cov(s)}<div><div>${s.genre}</div><h1>${s.title}</h1><div>โดย ${s.author} · ♥ ${fmt(s.likes)} · ${DAYS.find(d=>d[0]==s.day)[1]}</div>
+ <a class="btn" href="#read-${id}-${read.length?Math.min(Math.max(...read)+1,s.eps):1}">${read.length?"อ่านต่อ":"เริ่มอ่านตอนที่ 1"}</a><button class="btn ghost" id="fav">${on?"✓ ติดตามแล้ว":"+ ติดตาม"}</button></div></div>
+ <h2>ตอนทั้งหมด (${s.eps})</h2>${[...eps].reverse().map(n=>`<a class="ep ${read.includes(n)?'read':''}" href="#read-${id}-${n}"><div class="th" style="background:linear-gradient(135deg,${s.grad})">${s.emoji}</div><div class="t">ตอนที่ ${n}<small>${s.title} · ฟรี</small></div><span>›</span></a>`).join("")}`;
+ $("#fav").onclick=()=>{const f=st.get("fav",[]);st.set("fav",on?f.filter(x=>x!=id):[...f,id]);series(id)};}
+
+function reader(id,n){const s=S.find(x=>x.id==id);if(!s||n<1||n>s.eps)return home();nav("");
+ const r=st.get("read",{});r[id]=[...new Set([...(r[id]||[]),n])];st.set("read",r);
+ const h=st.get("hist",{});h[id]=n;st.set("hist",h);
+ const [c1,c2]=s.grad.split(",");
+ const pages=(s.pages&&s.pages.length)?s.pages.map(u=>`<div class="panel" style="padding:0"><img src="${u}" alt="" loading="lazy"></div>`):
+  LINES.map((t,i)=>`<div class="panel" style="background:linear-gradient(${160+i*20}deg,${i%2?c2:c1},${i%2?c1:c2})">${i%3==0?`<div class="big">${s.emoji}</div>`:""}<div>${t}</div><small style="opacity:.6;margin-top:14px">แผงที่ ${i+1}/${LINES.length}</small></div>`);
+ const pg=`<div class="pager"><button ${n<=1?"disabled":""} data-go="${n-1}">‹ ตอนก่อนหน้า</button><button ${n>=s.eps?"disabled":""} data-go="${n+1}">ตอนถัดไป ›</button></div>`;
+ app.style.padding="0";
+ app.innerHTML=`<div class="rbar"><a href="#series-${id}">←</a><b>${s.title} · ตอนที่ ${n}</b></div><div class="strip">${pages.join("")}</div>${pg}`;
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=`read-${id}-${b.dataset.go}`});
+ window.scrollTo(0,0);}
+
+function route(){app.style.padding="";const h=location.hash.slice(1)||"home";let m;
+ if(m=h.match(/^series-(\d+)$/))series(+m[1]);
+ else if(m=h.match(/^read-(\d+)-(\d+)$/))reader(+m[1],+m[2]);
+ else if(h=="genres")genres();else if(h=="ranking")ranking();else if(h=="library")library();else home();
+ if(!/^read-/.test(h))window.scrollTo(0,0);}
+$("#search").oninput=e=>{q=e.target.value.trim();if(location.hash&&location.hash!="#home"){location.hash="home"}else home()};
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
