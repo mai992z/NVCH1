@@ -9,6 +9,8 @@ async function api(url, method = 'GET', body) {
   return d;
 }
 const buttons = (type, id) => `<button data-edit="${type}" data-id="${id}">แก้ไข</button> <button data-del="${type}" data-id="${id}">ลบ</button>`;
+const pics = { '🥤': 'img/straw.svg', '👜': 'img/bag.svg', '🧼': 'img/soap.svg' };
+const art = v => pics[v] || /^(https?:|img\/)/.test(v) ? `<img src="${esc(pics[v] || v)}" alt="">` : esc(v);
 async function load() {
   user = await api('me');
   products = await api('products');
@@ -16,7 +18,7 @@ async function load() {
   const isAdmin = user?.role === 'admin';
   $('#authForm').hidden = !!user; $('#member').hidden = !user; $('#admin').hidden = !isAdmin;
   if (user) $('#who').textContent = `สวัสดี ${user.name} (${user.role})`;
-  $('#products').innerHTML = products.map(p => `<div class="card"><div class="art">${esc(p.img)}</div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><p>🌿 ${esc(p.saved)}</p><p><b>${p.price} บาท</b></p><button data-buy="${p.id}">สั่งซื้อ</button> ${isAdmin ? buttons('products', p.id) : ''}</div>`).join('');
+  $('#products').innerHTML = products.map(p => `<div class="card"><div class="art">${art(p.img)}</div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><p class="eco">🌿 ${esc(p.saved)}</p><p><b>${p.price} บาท</b></p><button data-buy="${p.id}">สั่งซื้อ</button> ${isAdmin ? buttons('products', p.id) : ''}</div>`).join('');
   $('#orderForm').product_id.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
   $('#orders').innerHTML = orders.map(o => `<div class="card"><b>${esc(o.product)}</b> × ${o.qty}<p>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.address)}</p>${buttons('orders', o.id)}</div>`).join('') || 'ยังไม่มีคำสั่งซื้อ';
 }
@@ -47,4 +49,5 @@ document.addEventListener('click', async e => {
     f.scrollIntoView();
   }
 });
-load();
+if (location.protocol === 'file:') $('#fileWarn').hidden = false;
+else load();
